@@ -58,6 +58,13 @@ class TaskFormActivity : BaseFormActivity() {
         },
     )
 
+    override val serverFields
+        get() = mapOf(
+            "title" to binding.titleLayout,
+            "description" to binding.descriptionLayout,
+            "studentId" to binding.studentLayout,
+        )
+
     override suspend fun save(): OperationResult {
         val task = Task(
             id = taskId,
@@ -97,11 +104,7 @@ class TaskFormActivity : BaseFormActivity() {
     }
 
     private suspend fun setupStudentDropdown() {
-        // W edycji student zadania może być w archiwum — wtedy też musi być na liście.
-        val current = selectedStudentId
-        if (current != null && students.none { it.id == current }) {
-            runCatching { students = students + Repositories.students.getById(current) }
-        }
+        // Student mógł zostać usunięty — wtedy pole jest puste i trzeba wybrać innego.
         binding.studentInput.setSimpleItems(students.map { it.fullName }.toTypedArray())
         students.firstOrNull { it.id == selectedStudentId }?.let { binding.studentInput.setText(it.fullName, false) }
             ?: run { selectedStudentId = null }

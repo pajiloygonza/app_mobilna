@@ -48,7 +48,7 @@ class StudentDetailsActivity : BaseDetailsActivity<Student>() {
 
     override suspend fun fetch(id: Long): Student {
         val student = Repositories.students.getById(id)
-        tasks = Repositories.tasks.getByStudent(id).sortedByDescending { parseInstant(it.createdAt) }
+        tasks = Repositories.tasks.find(studentId = id).sortedByDescending { parseInstant(it.createdAt) }
         return student
     }
 
@@ -57,7 +57,6 @@ class StudentDetailsActivity : BaseDetailsActivity<Student>() {
         binding.name.text = item.fullName
         binding.email.text = item.email
         binding.archivedBadge.isVisible = item.isArchived
-        binding.addTaskButton.isVisible = !item.isArchived
 
         binding.statTasks.text = tasks.size.toString()
         binding.statDone.text = tasks.count { it.status == TaskStatus.DONE }.toString()
