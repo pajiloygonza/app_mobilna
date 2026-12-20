@@ -3,6 +3,7 @@ package pl.edu.studenttasks.controller;
 import java.net.URI;
 import java.util.List;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pl.edu.studenttasks.dto.*;
@@ -10,7 +11,7 @@ import pl.edu.studenttasks.service.CrudService;
 import pl.edu.studenttasks.service.StudentService;
 
 @RestController
-@RequestMapping("/api/students")
+@RequestMapping("/api/v1/students")
 public class StudentController {
     private final CrudService<StudentRequest, StudentResponse> service;
 
@@ -21,28 +22,28 @@ public class StudentController {
     @PostMapping
     public ResponseEntity<StudentResponse> create(@Valid @RequestBody StudentRequest request) {
         StudentResponse response = service.create(request);
-        return ResponseEntity.created(URI.create("/api/students/" + response.id())).body(response);
+        return ResponseEntity.created(URI.create("/api/v1/students/" + response.id())).body(response);
     }
 
     @GetMapping
     public List<StudentResponse> list() { return service.list(); }
 
     @GetMapping("/{id}")
-    public StudentResponse get(@PathVariable Long id) { return service.get(id); }
+    public StudentResponse get(@PathVariable("id") @Positive Long id) { return service.get(id); }
 
     @PutMapping("/{id}")
-    public StudentResponse update(@PathVariable Long id, @Valid @RequestBody StudentRequest request) {
+    public StudentResponse update(@PathVariable("id") @Positive Long id, @Valid @RequestBody StudentRequest request) {
         return service.update(id, request);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> softDelete(@PathVariable Long id) {
+    public ResponseEntity<Void> softDelete(@PathVariable("id") @Positive Long id) {
         service.softDelete(id);
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/{id}/hard")
-    public ResponseEntity<Void> hardDelete(@PathVariable Long id) {
+    @DeleteMapping("/{id}/permanent")
+    public ResponseEntity<Void> hardDelete(@PathVariable("id") @Positive Long id) {
         service.hardDelete(id);
         return ResponseEntity.noContent().build();
     }
