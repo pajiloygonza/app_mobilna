@@ -28,7 +28,7 @@ public class TaskService implements CrudService<TaskRequest, TaskResponse> {
 
     @Override
     public TaskResponse create(TaskRequest request) {
-        Student student = findStudent(request.studentId());
+        Student student = findStudentForUpdate(request.studentId());
         return mapper.toResponse(tasks.save(mapper.toEntity(request, student, clock.instant())));
     }
 
@@ -41,31 +41,43 @@ public class TaskService implements CrudService<TaskRequest, TaskResponse> {
     @Override
     @Transactional(readOnly = true)
     public List<TaskResponse> list() {
-        return tasks.findAllByDeletedAtIsNullOrderByIdAsc().stream().map(mapper::toResponse).toList();
+        return listFiltered(null, null);
     }
 
     @Transactional(readOnly = true)
-    public List<TaskResponse> listForStudent(Long studentId) {
-        findStudent(studentId);
-        return tasks.findAllByStudentIdAndDeletedAtIsNullOrderByIdAsc(studentId)
-                .stream().map(mapper::toResponse).toList();
+    public List<TaskResponse> listFiltered(Long studentId, TaskStatus status) {
+        if (studentId != null) {
+            findStudent(studentId);
+        }
+        List<Task> result;
+        if (studentId != null && status != null) {
+            result = tasks.findAllByStudentIdAndStatusAndDeletedAtIsNullOrderByIdAsc(studentId, status);
+        } else if (studentId != null) {
+            result = tasks.findAllByStudentIdAndDeletedAtIsNullOrderByIdAsc(studentId);
+        } else if (status != null) {
+            result = tasks.findAllByStatusAndDeletedAtIsNullOrderByIdAsc(status);
+        } else {
+            result = tasks.findAllByDeletedAtIsNullOrderByIdAsc();
+        }
+        return result.stream().map(mapper::toResponse).toList();
     }
 
     @Override
     public TaskResponse update(Long id, TaskRequest request) {
-        Task task = findActive(id);
-        mapper.update(task, request, findStudent(request.studentId()));
+        Student student = findStudentForUpdate(request.studentId());
+        Task task = findActiveForUpdate(id);
+        mapper.update(task, request, student);
         return mapper.toResponse(task);
     }
 
     @Override
     public void softDelete(Long id) {
-        findActive(id).markDeleted(clock.instant());
+        findActiveForUpdate(id).markDeleted(clock.instant());
     }
 
     @Override
     public void hardDelete(Long id) {
-        Task task = tasks.findById(id)
+        Task task = tasks.findForUpdate(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Task", id));
         tasks.delete(task);
     }
@@ -77,6 +89,16 @@ public class TaskService implements CrudService<TaskRequest, TaskResponse> {
 
     private Student findStudent(Long id) {
         return students.findByIdAndDeletedAtIsNull(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Student", id));
+    }
+
+    private Task findActiveForUpdate(Long id) {
+        return tasks.findActiveForUpdate(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Task", id));
+    }
+
+    private Student findStudentForUpdate(Long id) {
+        return students.findActiveForUpdate(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Student", id));
     }
 }

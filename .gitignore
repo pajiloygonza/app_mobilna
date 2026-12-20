@@ -1,19 +1,7 @@
-*.iml
-.gradle/
-/local.properties
-/.idea/
-.DS_Store
-/build/
-/app/build/
-/captures/
-.externalNativeBuild/
-.cxx/
-*.apk
-*.aab
-
-# Backend i lokalna konfiguracja
 .env
 .env.*
 !.env.example
 **/target/
+**/.idea/
+*.iml
 *.log

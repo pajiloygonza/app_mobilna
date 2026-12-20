@@ -51,7 +51,7 @@ class StudentServiceTest {
     @Test
     void softDeleteAlsoMarksTasks() {
         var student = new Student("Anna", "Nowak", "anna@example.com");
-        when(students.findByIdAndDeletedAtIsNull(42L)).thenReturn(Optional.of(student));
+        when(students.findActiveForUpdate(42L)).thenReturn(Optional.of(student));
         service.softDelete(42L);
         assertNotNull(student.getDeletedAt());
         verify(tasks).softDeleteByStudentId(42L, student.getDeletedAt());
@@ -60,7 +60,7 @@ class StudentServiceTest {
     @Test
     void hardDeleteAcceptsAlreadySoftDeletedStudent() {
         var student = new Student("Anna", "Nowak", "anna@example.com");
-        when(students.findById(42L)).thenReturn(Optional.of(student));
+        when(students.findForUpdate(42L)).thenReturn(Optional.of(student));
         service.hardDelete(42L);
         verify(students).delete(student);
     }

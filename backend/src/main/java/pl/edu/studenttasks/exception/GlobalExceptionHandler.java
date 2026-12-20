@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.bind.annotation.*;
 
 @RestControllerAdvice
@@ -28,6 +30,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiError> invalidJson(HttpMessageNotReadableException ex) {
         return error(HttpStatus.BAD_REQUEST, "Invalid JSON or field value", Map.of());
+    }
+
+    @ExceptionHandler({HandlerMethodValidationException.class, MethodArgumentTypeMismatchException.class})
+    public ResponseEntity<ApiError> invalidParameter(Exception ex) {
+        return error(HttpStatus.BAD_REQUEST, "Invalid request parameter", Map.of());
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)

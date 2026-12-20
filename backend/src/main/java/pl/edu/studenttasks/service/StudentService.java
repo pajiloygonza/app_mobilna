@@ -46,14 +46,14 @@ public class StudentService implements CrudService<StudentRequest, StudentRespon
 
     @Override
     public StudentResponse update(Long id, StudentRequest request) {
-        Student student = findActive(id);
+        Student student = findActiveForUpdate(id);
         mapper.update(student, request);
         return mapper.toResponse(student);
     }
 
     @Override
     public void softDelete(Long id) {
-        Student student = findActive(id);
+        Student student = findActiveForUpdate(id);
         Instant time = clock.instant();
         student.markDeleted(time);
         tasks.softDeleteByStudentId(id, time);
@@ -61,13 +61,18 @@ public class StudentService implements CrudService<StudentRequest, StudentRespon
 
     @Override
     public void hardDelete(Long id) {
-        Student student = students.findById(id)
+        Student student = students.findForUpdate(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Student", id));
         students.delete(student);
     }
 
     private Student findActive(Long id) {
         return students.findByIdAndDeletedAtIsNull(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Student", id));
+    }
+
+    private Student findActiveForUpdate(Long id) {
+        return students.findActiveForUpdate(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Student", id));
     }
 }
