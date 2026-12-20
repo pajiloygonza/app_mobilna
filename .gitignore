@@ -10,3 +10,10 @@
 .cxx/
 *.apk
 *.aab
+
+# Backend i lokalna konfiguracja
+.env
+.env.*
+!.env.example
+**/target/
+*.log
