@@ -1,9 +1,13 @@
 package com.studenttaskmanager.model.repository.memory
 
 import com.studenttaskmanager.model.entity.Student
+import com.studenttaskmanager.model.remote.ApiException
 import com.studenttaskmanager.model.repository.StudentRepository
 
-/** Trwałe usunięcie studenta usuwa też jego zadania (jak klucz obcy w bazie). */
+/**
+ * Jak backend: e-mail unikalny bez względu na wielkość liter (także wśród usuniętych) → 409,
+ * miękkie usunięcie ukrywa też zadania studenta, trwałe — usuwa je.
+ */
 class InMemoryStudentRepository(
     private val tasks: InMemoryTaskRepository,
 ) : InMemoryRepository<Student>(), StudentRepository {
@@ -21,8 +25,20 @@ class InMemoryStudentRepository(
 
     override fun withDeletedAt(item: Student, deletedAt: String?) = item.copy(deletedAt = deletedAt)
 
+    override fun checkConstraints(item: Student, all: Collection<Student>) {
+        if (all.any { it.email.equals(item.email.trim(), ignoreCase = true) }) {
+            throw ApiException.Conflict("Database constraint conflict")
+        }
+    }
+
+    override suspend fun softDelete(id: Long) {
+        super.softDelete(id)
+        val time = now()
+        tasks.updateWhere({ it.studentId == id && !it.isArchived }) { it.copy(deletedAt = time) }
+    }
+
     override suspend fun deletePermanently(id: Long) {
         super.deletePermanently(id)
-        tasks.removeWhere { it.studentId == id }
+        tasks.updateWhere({ it.studentId == id }) { null }
     }
 }

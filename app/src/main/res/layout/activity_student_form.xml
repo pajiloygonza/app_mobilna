@@ -48,6 +48,7 @@
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/first_name_input"
+                        android:maxLength="100"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="textPersonName|textCapWords" />
@@ -63,6 +64,7 @@
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/last_name_input"
+                        android:maxLength="100"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="textPersonName|textCapWords" />
@@ -78,6 +80,7 @@
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/email_input"
+                        android:maxLength="254"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="textEmailAddress" />

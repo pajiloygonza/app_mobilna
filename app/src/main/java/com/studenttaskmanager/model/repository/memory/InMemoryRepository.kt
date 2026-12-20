@@ -1,6 +1,7 @@
 package com.studenttaskmanager.model.repository.memory
 
 import com.studenttaskmanager.model.entity.SoftDeletable
+import com.studenttaskmanager.model.remote.ApiException
 import com.studenttaskmanager.model.repository.CrudRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
@@ -8,9 +9,9 @@ import kotlinx.coroutines.sync.withLock
 import java.time.Instant
 
 /**
- * Wspólna implementacja CRUD w pamięci (metoda szablonowa): podklasa podaje
- * dane startowe i sposób kopiowania encji z nowym id / deletedAt.
- * Opóźnienie imituje sieć, żeby było widać stan ładowania.
+ * Dane demo w pamięci, zachowujące się jak backend (metoda szablonowa):
+ * GET widzi tylko aktywne rekordy, usunięty rekord → 404, trwałe usunięcie
+ * działa też na miękko usuniętych. Opóźnienie imituje sieć.
  */
 abstract class InMemoryRepository<T : SoftDeletable>(
     private val latencyMs: Long = 400,
@@ -36,49 +37,60 @@ abstract class InMemoryRepository<T : SoftDeletable>(
     /** Uzupełnia pola nadawane przez serwer przy tworzeniu (np. createdAt). */
     protected open fun onCreate(item: T): T = item
 
-    override suspend fun getAll(archived: Boolean): List<T> =
-        io { items.values.filter { it.isArchived == archived } }
+    /** Sprawdzenie ograniczeń jak w bazie (np. unikalny e-mail), wewnątrz blokady. */
+    protected open fun checkConstraints(item: T, all: Collection<T>) = Unit
 
-    override suspend fun getById(id: Long): T = io { find(id) }
+    override suspend fun getAll(): List<T> = io { active() }
+
+    override suspend fun getById(id: Long): T = io { findActive(id) }
 
     override suspend fun create(item: T): T = io {
+        checkConstraints(item, items.values)
         val id = nextId++
         withId(onCreate(item), id).also { items[id] = it }
     }
 
     override suspend fun update(item: T): T = io {
         val id = requireNotNull(item.id) { "Cannot update a record without id" }
-        val current = find(id)
-        withDeletedAt(item, current.deletedAt).also { items[id] = it }
+        findActive(id)
+        checkConstraints(item, items.values.filter { it.id != id })
+        withDeletedAt(item, null).also { items[id] = it }
     }
 
-    override suspend fun archive(id: Long) = io {
-        items[id] = withDeletedAt(find(id), Instant.now().toString())
-    }
-
-    override suspend fun restore(id: Long) = io {
-        items[id] = withDeletedAt(find(id), null)
+    override suspend fun softDelete(id: Long) = io {
+        items[id] = withDeletedAt(findActive(id), Instant.now().toString())
+        onSoftDeleted(id)
     }
 
     override suspend fun deletePermanently(id: Long) = io {
-        find(id)
-        items.remove(id)
+        if (items.remove(id) == null) throw notFound(id)
         onDeleted(id)
     }
 
-    /** Wywoływane po trwałym usunięciu, wewnątrz blokady. */
+    /** Po miękkim usunięciu, wewnątrz blokady (kaskady). */
+    protected open fun onSoftDeleted(id: Long) = Unit
+
+    /** Po trwałym usunięciu, wewnątrz blokady. */
     protected open fun onDeleted(id: Long) = Unit
 
-    /** Usuwa rekordy spełniające warunek (bez opóźnienia — do kaskad). */
-    internal suspend fun removeWhere(predicate: (T) -> Boolean) {
-        mutex.withLock { items.values.removeAll(predicate) }
+    /** Zmienia rekordy spełniające warunek (bez opóźnienia — do kaskad z innego repozytorium). */
+    internal suspend fun updateWhere(predicate: (T) -> Boolean, change: (T) -> T?) = mutex.withLock {
+        items.entries.filter { predicate(it.value) }.forEach { entry ->
+            val changed = change(entry.value)
+            if (changed == null) items.remove(entry.key) else items[entry.key] = changed
+        }
     }
 
-    private fun find(id: Long): T =
-        items[id] ?: throw NoSuchElementException("Record #$id not found")
+    protected fun active(): List<T> = items.values.filter { !it.isArchived }
+
+    protected fun findActive(id: Long): T = items[id]?.takeIf { !it.isArchived } ?: throw notFound(id)
+
+    private fun notFound(id: Long) = ApiException.NotFound("Record $id not found")
 
     protected suspend fun <R> io(block: () -> R): R {
         delay(latencyMs)
         return mutex.withLock { block() }
     }
+
+    protected fun now(): String = Instant.now().toString()
 }

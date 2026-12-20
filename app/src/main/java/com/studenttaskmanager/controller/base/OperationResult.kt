@@ -9,13 +9,13 @@ import com.studenttaskmanager.model.repository.Repositories
 
 /**
  * Wynik operacji na formularzu lub ekranie szczegółów, przekazywany ekranowi,
- * z którego go otwarto. Ten pokazuje Snackbar, a dla dodania i archiwizacji — „Cofnij”.
+ * z którego go otwarto. Ten pokazuje Snackbar, a po dodaniu — „Cofnij”.
  */
 data class OperationResult(val kind: Kind, val operation: Operation, val id: Long) {
 
     enum class Kind { STUDENT, TASK }
 
-    enum class Operation { CREATED, UPDATED, ARCHIVED, RESTORED, DELETED }
+    enum class Operation { CREATED, UPDATED, ARCHIVED, DELETED }
 
     @get:StringRes
     val messageRes: Int
@@ -24,25 +24,24 @@ data class OperationResult(val kind: Kind, val operation: Operation, val id: Lon
                 Operation.CREATED -> R.string.student_added
                 Operation.UPDATED -> R.string.student_updated
                 Operation.ARCHIVED -> R.string.student_archived
-                Operation.RESTORED -> R.string.student_restored
                 Operation.DELETED -> R.string.student_deleted
             }
             Kind.TASK -> when (operation) {
                 Operation.CREATED -> R.string.task_added
                 Operation.UPDATED -> R.string.task_updated
                 Operation.ARCHIVED -> R.string.task_archived
-                Operation.RESTORED -> R.string.task_restored
                 Operation.DELETED -> R.string.task_deleted
             }
         }
 
-    /** Odwrócenie operacji albo null, gdy cofnąć się nie da (zapis zmian, trwałe usunięcie). */
+    /**
+     * Odwrócenie operacji albo null, gdy cofnąć się nie da. API nie ma przywracania
+     * z archiwum, więc „Cofnij” jest tylko po dodaniu (trwałe usunięcie nowego rekordu).
+     */
     val undo: (suspend () -> Unit)?
         get() = when (operation) {
             Operation.CREATED -> suspend { repository.deletePermanently(id) }
-            Operation.ARCHIVED -> suspend { repository.restore(id) }
-            Operation.RESTORED -> suspend { repository.archive(id) }
-            Operation.UPDATED, Operation.DELETED -> null
+            Operation.UPDATED, Operation.ARCHIVED, Operation.DELETED -> null
         }
 
     private val repository: CrudRepository<*>

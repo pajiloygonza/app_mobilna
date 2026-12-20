@@ -12,12 +12,10 @@
     <string name="action_cancel">Anuluj</string>
     <string name="action_edit">Edytuj</string>
     <string name="action_delete">Usuń</string>
-    <string name="action_restore">Przywróć</string>
     <string name="action_undo">Cofnij</string>
     <string name="action_add">Dodaj</string>
     <string name="action_back">Wstecz</string>
     <string name="action_search">Szukaj</string>
-    <string name="action_filter">Filtruj</string>
     <string name="action_toggle_theme">Zmień motyw</string>
 
     <!-- Strona główna -->
@@ -54,7 +52,12 @@
     <string name="state_error_title">Coś poszło nie tak</string>
     <string name="state_error_text">Nie udało się pobrać danych.</string>
     <string name="state_error_http">Serwer zwrócił błąd (kod %1$d).</string>
-    <string name="state_not_found">Nie znaleziono rekordu. Mógł zostać usunięty.</string>
+    <!-- Błędy HTTP z backendu -->
+    <string name="error_bad_request">Nieprawidłowe dane. Sprawdź formularz i spróbuj ponownie.</string>
+    <string name="error_not_found">Nie znaleziono rekordu. Mógł zostać usunięty.</string>
+    <string name="error_conflict">Konflikt danych. Rekord narusza ograniczenia bazy, np. zajęty adres e-mail.</string>
+    <string name="error_server">Błąd serwera. Spróbuj ponownie za chwilę.</string>
+    <string name="error_field_invalid">Serwer odrzucił tę wartość</string>
     <string name="state_offline_title">Brak połączenia z internetem</string>
     <string name="state_offline_text">Sprawdź połączenie Wi-Fi lub dane komórkowe, a następnie spróbuj ponownie.</string>
     <string name="state_empty_title">Brak danych</string>
@@ -62,11 +65,8 @@
 
     <!-- Studenci -->
     <string name="students_search">Szukaj studenta</string>
-    <string name="students_filter_active">Aktywni</string>
-    <string name="students_filter_archived">Archiwum</string>
     <string name="students_empty_text">Nie dodano jeszcze żadnego studenta. Dodaj pierwszego, aby zacząć przypisywać zadania.</string>
     <string name="students_no_results">Nie znaleziono studentów pasujących do „%1$s”.</string>
-    <string name="students_archive_empty">Archiwum jest puste.</string>
     <string name="student_archived_badge">Archiwum</string>
 
     <string name="student_details_title">Szczegóły studenta</string>
@@ -88,11 +88,11 @@
     <string name="student_error_first_name">Imię jest wymagane</string>
     <string name="student_error_last_name">Nazwisko jest wymagane</string>
     <string name="student_error_email">Podaj poprawny adres e-mail, np. imie@uczelnia.pl</string>
+    <string name="student_error_email_taken">Ten adres e-mail jest już zajęty</string>
 
     <string name="student_added">Student został dodany</string>
     <string name="student_updated">Zmiany zostały zapisane</string>
     <string name="student_archived">Student przeniesiony do archiwum</string>
-    <string name="student_restored">Student przywrócony</string>
     <string name="student_deleted">Student usunięty trwale</string>
 
     <!-- Zadania -->
@@ -127,13 +127,12 @@
     <string name="task_added">Zadanie zostało dodane</string>
     <string name="task_updated">Zmiany zostały zapisane</string>
     <string name="task_archived">Zadanie przeniesione do archiwum</string>
-    <string name="task_restored">Zadanie przywrócone</string>
     <string name="task_deleted">Zadanie usunięte trwale</string>
 
     <!-- Dialogi usuwania -->
     <string name="archive_title">Przenieść do archiwum?</string>
-    <string name="archive_student_text">Student &lt;b>%1$s&lt;/b> zostanie ukryty na liście, ale jego dane i zadania zostaną zachowane. W każdej chwili możesz go przywrócić.</string>
-    <string name="archive_task_text">Zadanie &lt;b>%1$s&lt;/b> zostanie ukryte na liście, ale jego dane zostaną zachowane.</string>
+    <string name="archive_student_text">Student &lt;b>%1$s&lt;/b> zostanie ukryty razem z zadaniami. Dane pozostaną w bazie.</string>
+    <string name="archive_task_text">Zadanie &lt;b>%1$s&lt;/b> zostanie ukryte na liście. Dane pozostaną w bazie.</string>
     <string name="archive_confirm">Przenieś do archiwum</string>
     <string name="archive_delete_forever">Usuń trwale…</string>
     <string name="hard_banner_title">Ta operacja jest nieodwracalna</string>

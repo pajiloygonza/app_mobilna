@@ -42,6 +42,20 @@ abstract class StudentFormActivity : BaseFormActivity() {
         { binding.emailLayout.validateEmail(R.string.student_error_email) },
     )
 
+    override val serverFields
+        get() = mapOf(
+            "firstName" to binding.firstNameLayout,
+            "lastName" to binding.lastNameLayout,
+            "email" to binding.emailLayout,
+        )
+
+    /** Jedyne ograniczenie studenta w bazie: unikalny e-mail (także wśród usuniętych). */
+    override fun onConflict(): Boolean {
+        binding.emailLayout.error = getString(R.string.student_error_email_taken)
+        binding.emailLayout.requestFocus()
+        return true
+    }
+
     protected fun readForm(id: Long?) = Student(
         id = id,
         firstName = binding.firstNameLayout.text,

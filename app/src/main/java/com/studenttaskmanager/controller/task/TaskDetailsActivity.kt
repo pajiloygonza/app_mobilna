@@ -12,6 +12,7 @@ import com.studenttaskmanager.controller.student.StudentDetailsActivity
 import com.studenttaskmanager.databinding.ActivityTaskDetailsBinding
 import com.studenttaskmanager.model.entity.Student
 import com.studenttaskmanager.model.entity.Task
+import com.studenttaskmanager.model.remote.ApiException
 import com.studenttaskmanager.model.repository.CrudRepository
 import com.studenttaskmanager.model.repository.Repositories
 import com.studenttaskmanager.view.common.DeleteDialogs
@@ -47,7 +48,7 @@ class TaskDetailsActivity : BaseDetailsActivity<Task>() {
         // Student mógł zostać usunięty — wtedy pokazujemy zadanie bez niego, a nie błąd.
         student = try {
             Repositories.students.getById(task.studentId)
-        } catch (_: NoSuchElementException) {
+        } catch (_: ApiException.NotFound) {
             null
         }
         return task

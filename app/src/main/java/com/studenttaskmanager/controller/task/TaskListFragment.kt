@@ -17,7 +17,10 @@ import com.studenttaskmanager.view.common.StateView
 import com.studenttaskmanager.view.common.parseInstant
 import com.studenttaskmanager.view.task.TaskAdapter
 
-/** Lista zadań: filtr statusu (chipy), filtr studenta, wyszukiwarka pod ikoną w toolbarze. */
+/**
+ * Lista zadań. Filtry statusu (chipy) i studenta idą do serwera:
+ * GET /api/v1/tasks?studentId=&status=. Wyszukiwarka filtruje pobraną listę lokalnie.
+ */
 class TaskListFragment : BaseListFragment<Task>() {
 
     private lateinit var header: ViewTasksHeaderBinding
@@ -42,7 +45,7 @@ class TaskListFragment : BaseListFragment<Task>() {
                 R.id.chip_done -> TaskStatus.DONE
                 else -> null
             }
-            applyFilters()
+            reload()
         }
         header.studentChip.setOnClickListener { pickStudent(it) }
         header.studentChip.setOnCloseIconClickListener { pickStudent(it) }
@@ -57,16 +60,14 @@ class TaskListFragment : BaseListFragment<Task>() {
 
     override suspend fun fetch() {
         students = Repositories.students.getAll().associateBy { it.id!! }
-        // Zadania studentów w archiwum są ukryte razem z nimi.
-        tasks = Repositories.tasks.getAll().filter { it.studentId in students }
+        // Wybrany student został usunięty — serwer odpowiedziałby 404, więc zdejmujemy filtr.
         if (studentId != null && studentId !in students) studentId = null
+        tasks = Repositories.tasks.find(studentId = studentId, status = status)
     }
 
     override fun visibleItems(): List<Task> {
         val query = query()
         return tasks
-            .filter { status == null || it.status == status }
-            .filter { studentId == null || it.studentId == studentId }
             .filter { query.isEmpty() || it.title.contains(query, true) || it.description.contains(query, true) }
             .sortedByDescending { parseInstant(it.createdAt) }
     }
@@ -112,7 +113,7 @@ class TaskListFragment : BaseListFragment<Task>() {
             setOnMenuItemClickListener { item ->
                 studentId = if (item.itemId == 0) null else sorted[item.itemId - 1].id
                 updateStudentChip()
-                applyFilters()
+                reload()
                 true
             }
         }.show()

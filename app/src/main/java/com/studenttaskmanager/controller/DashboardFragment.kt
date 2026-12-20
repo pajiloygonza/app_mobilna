@@ -63,10 +63,9 @@ class DashboardFragment : BaseFragment(R.layout.fragment_dashboard) {
     override fun reload() {
         if (!loaded) stateView.showLoading()
         launchSafely(onError = stateView::showError) {
+            // Serwer zwraca tylko aktywne rekordy; zadania usuniętego studenta są usuwane razem z nim.
             val students = Repositories.students.getAll()
-            // Zadania studentów w archiwum są ukryte razem z nimi.
-            val activeIds = students.mapNotNull { it.id }.toSet()
-            val tasks = Repositories.tasks.getAll().filter { it.studentId in activeIds }
+            val tasks = Repositories.tasks.getAll()
             show(students, tasks)
             loaded = true
             stateView.showContent()

@@ -75,7 +75,7 @@ class ScreenSnapshotTest {
 
     @Test
     fun students() {
-        val (screen, list) = listScreen(R.string.nav_students, R.menu.menu_students)
+        val (screen, list) = listScreen(R.string.nav_students, null)
         val header = ViewStudentsHeaderBinding.inflate(paparazzi.layoutInflater, list.header, true)
         header.count.text = "6 studentów"
         list.recycler.adapter = StudentAdapter {}.apply { submit(students, mapOf(1L to 5, 2L to 3, 3L to 4, 4L to 2, 5L to 6, 6L to 1)) }
@@ -203,7 +203,7 @@ class ScreenSnapshotTest {
     }
 
     private fun listState(state: UiState<*>) {
-        val (screen, list) = listScreen(R.string.nav_students, R.menu.menu_students)
+        val (screen, list) = listScreen(R.string.nav_students, null)
         ViewStudentsHeaderBinding.inflate(paparazzi.layoutInflater, list.header, true).count.text = ""
         val stateView = StateView(list.state, list.recycler, skeleton = list.skeleton.root)
         stateView.setOnRetryListener {}
@@ -219,10 +219,10 @@ class ScreenSnapshotTest {
         paparazzi.snapshot(screen)
     }
 
-    private fun listScreen(title: Int, menu: Int): Pair<View, FragmentListBinding> {
+    private fun listScreen(title: Int, menu: Int?): Pair<View, FragmentListBinding> {
         val list = FragmentListBinding.inflate(paparazzi.layoutInflater)
         list.toolbar.setTitle(title)
-        list.toolbar.inflateMenu(menu)
+        menu?.let(list.toolbar::inflateMenu)
         val selected = if (title == R.string.nav_tasks) R.id.nav_tasks else R.id.nav_students
         return withBottomNav(list.root, selected) to list
     }

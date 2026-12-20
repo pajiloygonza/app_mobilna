@@ -21,12 +21,21 @@ Zrzuty ekranów (Paparazzi, bez emulatora):
 
 ## Struktura
 
-- `model/` – encje, repozytoria, klient Retrofit (Singleton)
+- `model/` – encje, DTO, repozytoria (REST i demo), `RetrofitClient` (Singleton), błędy HTTP
 - `view/` – adaptery, stany ekranu (ładowanie / pusto / błąd / offline), dialogi usuwania
 - `controller/` – ekrany: zakładki (fragmenty) z dolną nawigacją, szczegóły, formularze
 
 ## API
 
-Modele i endpointy mają być zgodne z `docs/api-contract.md` (jeszcze go nie ma).
-Na razie aplikacja działa na danych demo w pamięci.
-Adres serwera: `apiBaseUrl` w `gradle.properties`.
+Endpointy i DTO według `docs/api-contract.md` (backend: `/api/v1/students`, `/api/v1/tasks`).
+
+- Debug: `http://10.0.2.2:8080/` — localhost komputera z emulatora, port z `docker-compose` (`SERVER_PORT`). HTTP tylko w debug.
+- Release: tylko HTTPS, adres `apiBaseUrlRelease` w `gradle.properties`.
+- Bez serwera: `useDemoData=true` w `gradle.properties` — dane demo w pamięci.
+
+Testy:
+
+```
+./gradlew testDebugUnitTest                                       # MockWebServer
+./gradlew testDebugUnitTest -PliveApiUrl=http://localhost:8080/   # żywy backend
+```

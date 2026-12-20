@@ -3,7 +3,6 @@ package com.studenttaskmanager.model.repository.memory
 import com.studenttaskmanager.model.entity.Task
 import com.studenttaskmanager.model.entity.TaskStatus
 import com.studenttaskmanager.model.repository.TaskRepository
-import java.time.Instant
 
 class InMemoryTaskRepository : InMemoryRepository<Task>(), TaskRepository {
 
@@ -31,8 +30,11 @@ class InMemoryTaskRepository : InMemoryRepository<Task>(), TaskRepository {
 
     override fun withDeletedAt(item: Task, deletedAt: String?) = item.copy(deletedAt = deletedAt)
 
-    override fun onCreate(item: Task) = item.copy(createdAt = Instant.now().toString())
+    override fun onCreate(item: Task) = item.copy(createdAt = now())
 
-    override suspend fun getByStudent(studentId: Long): List<Task> =
-        getAll().filter { it.studentId == studentId }
+    override suspend fun getAll(): List<Task> = find()
+
+    override suspend fun find(studentId: Long?, status: TaskStatus?): List<Task> = io {
+        active().filter { (studentId == null || it.studentId == studentId) && (status == null || it.status == status) }
+    }
 }
