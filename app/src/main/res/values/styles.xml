@@ -1,17 +1,272 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Typografia (Roboto, sp) -->
+    <style name="TextAppearance.STM.HeadlineLarge" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/stm_on_surface</item>
+    </style>
+    <style name="TextAppearance.STM.Number" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textSize">32sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/stm_on_surface</item>
+    </style>
+    <style name="TextAppearance.STM.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">22sp</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/stm_on_surface</item>
+    </style>
+    <style name="TextAppearance.STM.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/stm_on_surface</item>
+    </style>
+    <style name="TextAppearance.STM.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/stm_on_surface_variant</item>
+    </style>
+    <style name="TextAppearance.STM.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/stm_on_surface_variant</item>
+    </style>
+    <style name="TextAppearance.STM.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/stm_on_surface</item>
+    </style>
+    <style name="TextAppearance.STM.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/stm_on_surface_variant</item>
+    </style>
+    <style name="TextAppearance.STM.Overline" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/stm_text_muted</item>
+    </style>
+
+    <!-- Kształty -->
+    <style name="ShapeAppearance.STM.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_dialog</item>
+    </style>
+    <style name="ShapeAppearance.STM.Button" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_button</item>
+    </style>
+    <style name="ShapeAppearance.STM.Fab" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <!-- Toolbar 64dp, tytuł 22sp Medium -->
+    <style name="Widget.STM.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:minHeight">@dimen/toolbar_height</item>
+        <item name="titleTextAppearance">@style/TextAppearance.STM.TitleLarge</item>
+        <item name="navigationIconTint">@color/stm_on_surface</item>
+        <item name="android:background">@color/stm_background</item>
+    </style>
+
+    <!-- Karty: radius 16dp, elevation 2dp -->
+    <style name="Widget.STM.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/stm_surface</item>
+        <item name="cardCornerRadius">@dimen/corner_card</item>
+        <item name="cardElevation">2dp</item>
+    </style>
+
+    <!-- Przyciski: 48dp, radius 14dp, 14sp Medium -->
+    <style name="Widget.STM.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.STM.Button</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.LabelLarge</item>
+        <item name="iconSize">18dp</item>
+    </style>
+    <style name="Widget.STM.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.STM.Button</item>
+        <item name="backgroundTint">@color/stm_primary_container</item>
+        <item name="android:textColor">@color/stm_on_primary_container</item>
+        <item name="iconTint">@color/stm_on_primary_container</item>
+        <item name="iconSize">18dp</item>
+    </style>
+    <style name="Widget.STM.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.STM.Button</item>
+        <item name="strokeColor">@color/stm_text_muted</item>
+        <item name="android:textColor">@color/stm_primary</item>
+        <item name="iconSize">18dp</item>
+    </style>
+    <style name="Widget.STM.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.STM.Button</item>
+        <item name="iconSize">18dp</item>
+    </style>
+    <style name="Widget.STM.Button.Danger" parent="Widget.STM.Button">
+        <item name="backgroundTint">@color/stm_error</item>
+        <item name="android:textColor">@color/stm_on_error</item>
+        <item name="iconTint">@color/stm_on_error</item>
+    </style>
+    <style name="Widget.STM.Button.DangerOutlined" parent="Widget.STM.Button.Outlined">
+        <item name="strokeColor">@color/stm_error</item>
+        <item name="android:textColor">@color/stm_error</item>
+        <item name="iconTint">@color/stm_error</item>
+    </style>
+    <style name="Widget.STM.Button.DangerText" parent="Widget.STM.Button.Text">
+        <item name="android:textColor">@color/stm_error</item>
+    </style>
+
+    <!-- Pola: OutlinedBox, radius 12dp -->
+    <style name="Widget.STM.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/corner_input</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/corner_input</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/corner_input</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/corner_input</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxStrokeColor">@color/stm_primary</item>
+        <item name="boxStrokeErrorColor">@color/stm_error</item>
+        <item name="errorIconDrawable">@drawable/ic_error</item>
+    </style>
+    <style name="Widget.STM.TextInput.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">@dimen/corner_input</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/corner_input</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/corner_input</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/corner_input</item>
+        <item name="boxStrokeColor">@color/stm_primary</item>
+        <item name="boxStrokeErrorColor">@color/stm_error</item>
+    </style>
+    <!-- Wyszukiwarka: pigułka na tle surface variant -->
+    <style name="Widget.STM.TextInput.Search" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@color/stm_surface_variant</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+        <item name="boxCornerRadiusTopStart">28dp</item>
+        <item name="boxCornerRadiusTopEnd">28dp</item>
+        <item name="boxCornerRadiusBottomStart">28dp</item>
+        <item name="boxCornerRadiusBottomEnd">28dp</item>
+        <item name="hintEnabled">false</item>
+        <item name="startIconDrawable">@drawable/ic_search</item>
+        <item name="startIconTint">@color/stm_on_surface_variant</item>
+        <item name="endIconMode">clear_text</item>
+    </style>
+
+    <style name="Widget.STM.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/stm_surface</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.STM.NavIndicator</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.STM.NavLabelActive</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.STM.NavLabel</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="android:elevation">8dp</item>
+    </style>
+    <style name="Widget.STM.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/stm_primary_container</item>
+        <item name="android:width">64dp</item>
+        <item name="android:height">32dp</item>
+    </style>
+    <style name="TextAppearance.STM.NavLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="TextAppearance.STM.NavLabelActive" parent="TextAppearance.STM.NavLabel">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.STM.Fab" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">@color/stm_primary</item>
+        <item name="tint">@color/stm_on_primary</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.STM.Fab</item>
+    </style>
+
+    <style name="Widget.STM.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="shapeAppearance">@style/ShapeAppearance.STM.Button</item>
+    </style>
+
+    <style name="Widget.STM.LinearProgress" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="trackThickness">8dp</item>
+        <item name="trackCornerRadius">4dp</item>
+        <item name="indicatorColor">@color/stm_primary</item>
+        <item name="trackColor">@color/stm_primary_container</item>
+        <item name="trackStopIndicatorSize">0dp</item>
+        <item name="indicatorTrackGapSize">0dp</item>
+    </style>
+
+    <!-- Chipy filtrów 36dp -->
+    <style name="Widget.STM.FilterChip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipMinHeight">36dp</item>
+        <item name="chipCornerRadius">@dimen/corner_chip</item>
+        <item name="chipBackgroundColor">@color/chip_filter_bg</item>
+        <item name="chipStrokeColor">@color/chip_filter_stroke</item>
+        <item name="android:textColor">@color/chip_filter_text</item>
+        <item name="checkedIconTint">@color/stm_on_primary_container</item>
+    </style>
+
+    <!-- Szczegóły: etykieta i wartość -->
     <style name="DetailsLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">20dp</item>
-        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
-        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textAppearance">@style/TextAppearance.STM.Overline</item>
+    </style>
+    <style name="DetailsValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.STM.TitleMedium</item>
     </style>
 
-    <style name="DetailsValue">
-        <item name="android:layout_width">match_parent</item>
+    <!-- Status: MaterialButtonToggleGroup -->
+    <style name="Widget.STM.ToggleButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="backgroundTint">@color/toggle_status_bg</item>
+        <item name="android:textColor">@color/toggle_status_text</item>
+        <item name="strokeColor">@color/stm_text_muted</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.LabelLarge</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="iconTint">@color/stm_on_primary_container</item>
+        <item name="iconSize">16dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">4dp</item>
+    </style>
+
+    <style name="LegendItem">
+        <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">4dp</item>
-        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textAppearance">@style/TextAppearance.STM.LabelMedium</item>
+    </style>
+
+    <!-- Statystyki na karcie studenta -->
+    <style name="StatBox">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_rounded_12</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+    </style>
+    <style name="StatValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.STM.TitleLarge</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="StatLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.STM.LabelMedium</item>
     </style>
 </resources>

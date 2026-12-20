@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Общие состояния экрана: загрузка, пусто, ошибка. Управляет view/common/StateView.kt -->
+<!-- Stany ekranu: ładowanie / pusto / błąd / brak internetu. Steruje nimi view/common/StateView.kt -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="@dimen/screen_padding">
+    android:layout_height="match_parent">
 
     <com.google.android.material.progressindicator.CircularProgressIndicator
         android:id="@+id/progress"
@@ -12,67 +12,69 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:indeterminate="true"
-        android:visibility="gone" />
+        android:visibility="gone"
+        app:indicatorColor="@color/stm_primary"
+        app:indicatorSize="48dp"
+        app:trackColor="@color/stm_primary_container"
+        app:trackThickness="5dp" />
 
     <LinearLayout
-        android:id="@+id/empty_group"
+        android:id="@+id/message_group"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:gravity="center_horizontal"
         android:orientation="vertical"
+        android:paddingHorizontal="32dp"
         android:visibility="gone">
 
-        <ImageView
-            android:layout_width="@dimen/state_icon"
-            android:layout_height="@dimen/state_icon"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_inbox"
-            app:tint="?attr/colorOutline"
-            xmlns:app="http://schemas.android.com/apk/res-auto" />
+        <FrameLayout
+            android:id="@+id/icon_circle"
+            android:layout_width="@dimen/state_circle"
+            android:layout_height="@dimen/state_circle"
+            android:background="@drawable/bg_circle">
+
+            <ImageView
+                android:id="@+id/state_icon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                tools:src="@drawable/ic_people" />
+        </FrameLayout>
 
         <TextView
-            android:id="@+id/empty_text"
+            android:id="@+id/state_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="24dp"
             android:gravity="center"
-            android:textAppearance="?attr/textAppearanceBodyLarge"
-            tools:text="@string/students_empty" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/error_group"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:visibility="gone">
-
-        <ImageView
-            android:layout_width="@dimen/state_icon"
-            android:layout_height="@dimen/state_icon"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_error"
-            app:tint="?attr/colorError"
-            xmlns:app="http://schemas.android.com/apk/res-auto" />
+            android:textAppearance="@style/TextAppearance.STM.TitleLarge"
+            tools:text="@string/state_empty_title" />
 
         <TextView
-            android:id="@+id/error_text"
+            android:id="@+id/state_message"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             android:gravity="center"
-            android:textAppearance="?attr/textAppearanceBodyLarge"
-            tools:text="@string/state_error_generic" />
+            android:textAppearance="@style/TextAppearance.STM.BodyMedium"
+            tools:text="@string/students_empty_text" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/retry_button"
-            style="@style/Widget.Material3.Button.TonalButton"
+            android:id="@+id/action_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/state_retry" />
+            android:layout_marginTop="24dp"
+            tools:icon="@drawable/ic_person_add"
+            tools:text="@string/dash_add_student" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/link_button"
+            style="@style/Widget.STM.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/state_details" />
     </LinearLayout>
 </FrameLayout>

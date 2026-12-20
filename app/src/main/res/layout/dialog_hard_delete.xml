@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trwałe usuwanie: ostrzeżenie + checkbox, przycisk aktywny dopiero po zaznaczeniu -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_rounded_12"
+        android:backgroundTint="@color/stm_error_container"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_warning"
+            app:tint="@color/stm_error" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/hard_banner_title"
+                android:textAppearance="@style/TextAppearance.STM.LabelLarge"
+                android:textColor="@color/stm_on_error_container"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/hard_banner_text"
+                android:textAppearance="@style/TextAppearance.STM.LabelMedium"
+                android:textColor="@color/stm_on_error_container" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/hard_title"
+        android:textAppearance="@style/TextAppearance.STM.TitleLarge" />
+
+    <TextView
+        android:id="@+id/message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textAppearance="@style/TextAppearance.STM.BodyMedium"
+        tools:text="Student Anna Kowalska oraz wszystkie jego zadania (5) zostaną bezpowrotnie usunięte." />
+
+    <com.google.android.material.checkbox.MaterialCheckBox
+        android:id="@+id/confirm_checkbox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/hard_checkbox"
+        android:textAppearance="@style/TextAppearance.STM.BodyMedium"
+        android:textColor="@color/stm_on_surface"
+        app:buttonTint="@color/stm_error" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/confirm_button"
+        style="@style/Widget.STM.Button.Danger"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:enabled="false"
+        android:text="@string/hard_confirm"
+        app:icon="@drawable/ic_delete" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/cancel_button"
+        style="@style/Widget.STM.Button.Tonal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/action_cancel" />
+</LinearLayout>

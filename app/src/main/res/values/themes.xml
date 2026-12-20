@@ -1,7 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.StudentTaskManager" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/brand_primary</item>
-        <item name="colorSecondary">@color/brand_secondary</item>
+        <item name="colorPrimary">@color/stm_primary</item>
+        <item name="colorOnPrimary">@color/stm_on_primary</item>
+        <item name="colorPrimaryContainer">@color/stm_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/stm_on_primary_container</item>
+        <item name="colorSecondary">@color/stm_secondary</item>
+        <item name="colorSecondaryContainer">@color/stm_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/stm_on_primary_container</item>
+        <item name="android:colorBackground">@color/stm_background</item>
+        <item name="colorSurface">@color/stm_surface</item>
+        <item name="colorOnSurface">@color/stm_on_surface</item>
+        <item name="colorSurfaceVariant">@color/stm_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/stm_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/stm_surface</item>
+        <item name="colorSurfaceContainerLow">@color/stm_surface</item>
+        <item name="colorSurfaceContainer">@color/stm_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/stm_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/stm_surface_variant</item>
+        <item name="colorOutline">@color/stm_text_muted</item>
+        <item name="colorOutlineVariant">@color/stm_outline</item>
+        <item name="colorError">@color/stm_error</item>
+        <item name="colorOnError">@color/stm_on_error</item>
+        <item name="colorErrorContainer">@color/stm_error_container</item>
+        <item name="colorOnErrorContainer">@color/stm_on_error_container</item>
+        <item name="android:windowBackground">@color/stm_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_system_bars</item>
+
+        <!-- Karty i paski białe jak w projekcie, bez fioletowej nakładki elevation M3 -->
+        <item name="elevationOverlayEnabled">false</item>
+
+        <item name="toolbarStyle">@style/Widget.STM.Toolbar</item>
+        <item name="materialCardViewStyle">@style/Widget.STM.Card</item>
+        <item name="materialButtonStyle">@style/Widget.STM.Button</item>
+        <item name="textInputStyle">@style/Widget.STM.TextInput</item>
+        <item name="bottomNavigationStyle">@style/Widget.STM.BottomNavigation</item>
+        <item name="floatingActionButtonStyle">@style/Widget.STM.Fab</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.STM.Dialog</item>
+        <item name="snackbarStyle">@style/Widget.STM.Snackbar</item>
+        <item name="linearProgressIndicatorStyle">@style/Widget.STM.LinearProgress</item>
+    </style>
+
+    <style name="ThemeOverlay.STM.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.STM.Dialog</item>
+        <item name="colorSurfaceContainerHigh">@color/stm_surface</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="android:backgroundDimAmount">0.55</item>
     </style>
 </resources>

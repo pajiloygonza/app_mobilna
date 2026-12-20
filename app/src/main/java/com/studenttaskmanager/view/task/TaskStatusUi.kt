@@ -1,11 +1,15 @@
 package com.studenttaskmanager.view.task
 
 import androidx.annotation.ColorRes
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.studenttaskmanager.R
 import com.studenttaskmanager.model.entity.TaskStatus
 
-/** Как статус выглядит на экране. Держим в слое View, чтобы модель не зависела от ресурсов. */
+/**
+ * Wygląd statusu. Kolor nie jest jedynym nośnikiem informacji — każdy status
+ * ma też własną ikonę (TODO — kółko, IN_PROGRESS — zegar, DONE — ptaszek).
+ */
 @get:StringRes
 val TaskStatus.labelRes: Int
     get() = when (this) {
@@ -14,10 +18,26 @@ val TaskStatus.labelRes: Int
         TaskStatus.DONE -> R.string.status_done
     }
 
-@get:ColorRes
-val TaskStatus.colorRes: Int
+@get:DrawableRes
+val TaskStatus.iconRes: Int
     get() = when (this) {
-        TaskStatus.TODO -> R.color.status_todo
-        TaskStatus.IN_PROGRESS -> R.color.status_in_progress
-        TaskStatus.DONE -> R.color.status_done
+        TaskStatus.TODO -> R.drawable.ic_circle
+        TaskStatus.IN_PROGRESS -> R.drawable.ic_schedule
+        TaskStatus.DONE -> R.drawable.ic_check
+    }
+
+@get:ColorRes
+val TaskStatus.containerColorRes: Int
+    get() = when (this) {
+        TaskStatus.TODO -> R.color.stm_todo_container
+        TaskStatus.IN_PROGRESS -> R.color.stm_warning_container
+        TaskStatus.DONE -> R.color.stm_success_container
+    }
+
+@get:ColorRes
+val TaskStatus.contentColorRes: Int
+    get() = when (this) {
+        TaskStatus.TODO -> R.color.stm_on_todo_container
+        TaskStatus.IN_PROGRESS -> R.color.stm_on_warning_container
+        TaskStatus.DONE -> R.color.stm_on_success_container
     }

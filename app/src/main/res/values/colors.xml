@@ -1,8 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta z Design System (jasny motyw). Ciemny motyw: values-night/colors.xml -->
 <resources>
-    <color name="brand_primary">#3F51B5</color>
-    <color name="brand_secondary">#00897B</color>
-    <color name="status_todo">#757575</color>
-    <color name="status_in_progress">#F57C00</color>
-    <color name="status_done">#2E7D32</color>
+    <color name="stm_primary">#4F46E5</color>
+    <color name="stm_on_primary">#FFFFFF</color>
+    <color name="stm_primary_container">#E0E7FF</color>
+    <color name="stm_on_primary_container">#312E81</color>
+    <color name="stm_secondary">#6366F1</color>
+    <color name="stm_background">#F8FAFC</color>
+    <color name="stm_surface">#FFFFFF</color>
+    <color name="stm_surface_variant">#F1F5F9</color>
+    <color name="stm_outline">#E2E8F0</color>
+    <color name="stm_on_surface">#0F172A</color>
+    <color name="stm_on_surface_variant">#475569</color>
+    <color name="stm_text_muted">#64748B</color>
+    <color name="stm_success">#16A34A</color>
+    <color name="stm_warning">#F59E0B</color>
+    <color name="stm_error">#DC2626</color>
+    <color name="stm_on_error">#FFFFFF</color>
+    <color name="stm_success_container">#DCFCE7</color>
+    <color name="stm_on_success_container">#166534</color>
+    <color name="stm_warning_container">#FEF3C7</color>
+    <color name="stm_on_warning_container">#92400E</color>
+    <color name="stm_error_container">#FEE2E2</color>
+    <color name="stm_on_error_container">#991B1B</color>
+    <color name="stm_todo_container">#E2E8F0</color>
+    <color name="stm_on_todo_container">#334155</color>
+    <color name="stm_scrim">#8C0F172A</color>
+
+    <!-- Awatary: tło / tekst, kolor dobierany po id studenta -->
+    <color name="avatar_1_bg">#E0E7FF</color>
+    <color name="avatar_1_fg">#4338CA</color>
+    <color name="avatar_2_bg">#FCE7F3</color>
+    <color name="avatar_2_fg">#BE185D</color>
+    <color name="avatar_3_bg">#DCFCE7</color>
+    <color name="avatar_3_fg">#15803D</color>
+    <color name="avatar_4_bg">#FEF3C7</color>
+    <color name="avatar_4_fg">#B45309</color>
+    <color name="avatar_5_bg">#E0F2FE</color>
+    <color name="avatar_5_fg">#0369A1</color>
+    <color name="avatar_6_bg">#F3E8FF</color>
+    <color name="avatar_6_fg">#7E22CE</color>
 </resources>

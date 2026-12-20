@@ -1,20 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/stm_background"
     android:orientation="vertical">
 
-    <include
-        android:id="@+id/app_bar"
-        layout="@layout/view_toolbar" />
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/toolbar_height"
+        app:navigationContentDescription="@string/action_back"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="@string/task_details_title" />
 
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <ScrollView
+        <androidx.core.widget.NestedScrollView
             android:id="@+id/content"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
@@ -23,84 +30,188 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/screen_padding">
+                android:paddingHorizontal="@dimen/screen_padding"
+                android:paddingBottom="@dimen/screen_padding">
 
-                <TextView
-                    android:id="@+id/title"
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/card_padding">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.studenttaskmanager.view.task.StatusChipView
+                                android:id="@+id/status"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+
+                            <Space
+                                android:layout_width="0dp"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <TextView
+                                android:id="@+id/task_id"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.STM.LabelMedium"
+                                android:textColor="@color/stm_text_muted"
+                                tools:text="ID #1042" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:textAppearance="@style/TextAppearance.STM.HeadlineLarge"
+                            android:textSize="24sp"
+                            tools:text="Projekt bazy danych" />
+
+                        <TextView
+                            android:id="@+id/description"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:textAppearance="@style/TextAppearance.STM.BodyLarge"
+                            android:textIsSelectable="true"
+                            tools:text="Zaprojektuj schemat relacyjny systemu biblioteki uczelnianej wraz z diagramem ERD." />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                    tools:text="Lab 1: Kotlin basics" />
+                    android:layout_marginTop="12dp">
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/status_chip"
-                    style="@style/Widget.Material3.Chip.Assist"
-                    android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:divider="@drawable/divider_inset"
+                        android:orientation="vertical"
+                        android:showDividers="middle">
+
+                        <LinearLayout
+                            android:id="@+id/student_row"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="@dimen/card_padding">
+
+                            <com.studenttaskmanager.view.common.AvatarView
+                                android:id="@+id/avatar"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView style="@style/DetailsLabel" android:text="@string/task_student_label" />
+
+                                <TextView
+                                    android:id="@+id/student"
+                                    style="@style/DetailsValue"
+                                    tools:text="Anna Kowalska" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:id="@+id/student_chevron"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_chevron_right"
+                                app:tint="@color/stm_on_surface_variant" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="@dimen/card_padding">
+
+                            <FrameLayout
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_circle"
+                                android:backgroundTint="@color/stm_surface_variant">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_calendar"
+                                    app:tint="@color/stm_on_surface_variant" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView style="@style/DetailsLabel" android:text="@string/task_created_label" />
+
+                                <TextView
+                                    android:id="@+id/created"
+                                    style="@style/DetailsValue"
+                                    tools:text="12 gru 2026" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:clickable="false"
-                    tools:text="In progress" />
+                    android:layout_marginTop="@dimen/screen_padding"
+                    android:orientation="horizontal">
 
-                <TextView
-                    style="@style/DetailsLabel"
-                    android:text="@string/task_student" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/primary_button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/action_edit"
+                        app:icon="@drawable/ic_edit" />
 
-                <TextView
-                    android:id="@+id/student"
-                    style="@style/DetailsValue"
-                    tools:text="Anna Kowalska" />
-
-                <TextView
-                    style="@style/DetailsLabel"
-                    android:text="@string/task_due_date" />
-
-                <TextView
-                    android:id="@+id/due_date"
-                    style="@style/DetailsValue"
-                    tools:text="28 Dec 2026" />
-
-                <TextView
-                    style="@style/DetailsLabel"
-                    android:text="@string/task_description" />
-
-                <TextView
-                    android:id="@+id/description"
-                    style="@style/DetailsValue"
-                    android:textIsSelectable="true"
-                    tools:text="Solve exercises 1–10 and push to the repository." />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/delete_button"
+                        style="@style/Widget.STM.Button.DangerOutlined"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:text="@string/action_delete"
+                        app:icon="@drawable/ic_delete" />
+                </LinearLayout>
             </LinearLayout>
-        </ScrollView>
+        </androidx.core.widget.NestedScrollView>
 
         <include
             android:id="@+id/state"
             layout="@layout/view_state" />
     </FrameLayout>
 
-    <LinearLayout
-        android:id="@+id/actions"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="@dimen/screen_padding">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/edit_button"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:layout_weight="1"
-            android:text="@string/action_edit"
-            app:icon="@drawable/ic_edit"
-            xmlns:app="http://schemas.android.com/apk/res-auto" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/status_button"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/task_mark_done"
-            app:icon="@drawable/ic_check"
-            xmlns:app="http://schemas.android.com/apk/res-auto" />
-    </LinearLayout>
+    <include
+        android:id="@+id/nav"
+        layout="@layout/view_bottom_nav" />
 </LinearLayout>

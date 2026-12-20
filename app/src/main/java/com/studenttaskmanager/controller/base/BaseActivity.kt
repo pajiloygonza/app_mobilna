@@ -1,6 +1,5 @@
 package com.studenttaskmanager.controller.base
 
-import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -13,31 +12,36 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * Общее для всех контроллеров: тулбар, кнопка «назад», отступы от системных панелей
- * (с targetSdk 35+ приложение рисуется под ними) и запуск фоновой работы.
+ * Wspólne dla aktywności: odstępy od pasków systemowych (od targetSdk 35
+ * aplikacja rysuje się pod nimi), strzałka „wstecz” i bezpieczne uruchamianie korutyn.
  */
 abstract class BaseActivity : AppCompatActivity() {
 
-    protected fun setContentRoot(root: View, toolbar: MaterialToolbar, title: CharSequence, showUp: Boolean = true) {
-        setContentView(root)
+    /**
+     * @param padBottom true — formularze (dół = pasek nawigacji lub klawiatura);
+     *   false — ekrany z BottomNavigationView, który sam obsługuje dolny odstęp.
+     */
+    protected fun applySystemInsets(root: View, padBottom: Boolean) {
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
-            view.updatePadding(left = bars.left, right = bars.right, bottom = bars.bottom)
-            insets // верхний отступ берёт на себя AppBarLayout (fitsSystemWindows)
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            view.updatePadding(
+                left = bars.left,
+                top = bars.top,
+                right = bars.right,
+                bottom = if (padBottom) maxOf(bars.bottom, ime.bottom) else 0,
+            )
+            insets
         }
-        setSupportActionBar(toolbar)
-        supportActionBar?.title = title
-        supportActionBar?.setDisplayHomeAsUpEnabled(showUp)
     }
 
-    override fun onSupportNavigateUp(): Boolean {
-        finish()
-        return true
+    protected fun setupBackNavigation(toolbar: MaterialToolbar) {
+        toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
     }
 
     /**
-     * Запускает работу в lifecycleScope; ошибки (кроме отмены) уходят в [onError].
-     * Отмена корутины при уходе с экрана не считается ошибкой.
+     * Uruchamia pracę w lifecycleScope; błędy (poza anulowaniem) trafiają do [onError].
+     * Anulowanie korutyny przy wyjściu z ekranu nie jest błędem.
      */
     protected fun launchSafely(onError: (Throwable) -> Unit, block: suspend () -> Unit): Job =
         lifecycleScope.launch {

@@ -1,19 +1,19 @@
 package com.studenttaskmanager.model.repository.memory
 
-import com.studenttaskmanager.model.entity.Identifiable
+import com.studenttaskmanager.model.entity.SoftDeletable
 import com.studenttaskmanager.model.repository.CrudRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.time.Instant
 
 /**
- * Общая реализация CRUD в памяти. Наследник задаёт только начальные данные
- * и способ присвоить id ([withId]) — шаблонный метод.
- *
- * Задержка имитирует сеть, чтобы на экранах было видно состояние загрузки.
+ * Wspólna implementacja CRUD w pamięci (metoda szablonowa): podklasa podaje
+ * dane startowe i sposób kopiowania encji z nowym id / deletedAt.
+ * Opóźnienie imituje sieć, żeby było widać stan ładowania.
  */
-abstract class InMemoryRepository<T : Identifiable>(
-    private val latencyMs: Long = 500,
+abstract class InMemoryRepository<T : SoftDeletable>(
+    private val latencyMs: Long = 400,
 ) : CrudRepository<T> {
 
     private val mutex = Mutex()
@@ -31,26 +31,51 @@ abstract class InMemoryRepository<T : Identifiable>(
 
     protected abstract fun withId(item: T, id: Long): T
 
-    override suspend fun getAll(): List<T> = io { items.values.toList() }
+    protected abstract fun withDeletedAt(item: T, deletedAt: String?): T
 
-    override suspend fun getById(id: Long): T = io {
-        items[id] ?: throw NoSuchElementException("Record #$id not found")
-    }
+    /** Uzupełnia pola nadawane przez serwer przy tworzeniu (np. createdAt). */
+    protected open fun onCreate(item: T): T = item
+
+    override suspend fun getAll(archived: Boolean): List<T> =
+        io { items.values.filter { it.isArchived == archived } }
+
+    override suspend fun getById(id: Long): T = io { find(id) }
 
     override suspend fun create(item: T): T = io {
         val id = nextId++
-        withId(item, id).also { items[id] = it }
+        withId(onCreate(item), id).also { items[id] = it }
     }
 
     override suspend fun update(item: T): T = io {
         val id = requireNotNull(item.id) { "Cannot update a record without id" }
-        if (id !in items) throw NoSuchElementException("Record #$id not found")
-        item.also { items[id] = it }
+        val current = find(id)
+        withDeletedAt(item, current.deletedAt).also { items[id] = it }
     }
 
-    override suspend fun delete(id: Long) {
-        io { items.remove(id) ?: throw NoSuchElementException("Record #$id not found") }
+    override suspend fun archive(id: Long) = io {
+        items[id] = withDeletedAt(find(id), Instant.now().toString())
     }
+
+    override suspend fun restore(id: Long) = io {
+        items[id] = withDeletedAt(find(id), null)
+    }
+
+    override suspend fun deletePermanently(id: Long) = io {
+        find(id)
+        items.remove(id)
+        onDeleted(id)
+    }
+
+    /** Wywoływane po trwałym usunięciu, wewnątrz blokady. */
+    protected open fun onDeleted(id: Long) = Unit
+
+    /** Usuwa rekordy spełniające warunek (bez opóźnienia — do kaskad). */
+    internal suspend fun removeWhere(predicate: (T) -> Boolean) {
+        mutex.withLock { items.values.removeAll(predicate) }
+    }
+
+    private fun find(id: Long): T =
+        items[id] ?: throw NoSuchElementException("Record #$id not found")
 
     protected suspend fun <R> io(block: () -> R): R {
         delay(latencyMs)

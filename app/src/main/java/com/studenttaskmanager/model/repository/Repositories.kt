@@ -4,14 +4,14 @@ import com.studenttaskmanager.model.repository.memory.InMemoryStudentRepository
 import com.studenttaskmanager.model.repository.memory.InMemoryTaskRepository
 
 /**
- * Единая точка, где выбирается реализация репозиториев.
+ * Jedno miejsce wyboru implementacji repozytoriów.
  *
- * Сейчас — демо-данные в памяти: контракта API (docs/api-contract.md) ещё нет,
- * а endpoint'ы придумывать нельзя. Когда контракт появится, здесь подставляются
- * RemoteStudentRepository / RemoteTaskRepository поверх [com.studenttaskmanager.model.remote.ApiClient];
- * контроллеры менять не придётся.
+ * Na razie dane demo w pamięci: w backendzie nie ma jeszcze kontrolerów REST
+ * ani docs/api-contract.md. Gdy będą, tu trafią implementacje na Retrofit.
  */
 object Repositories {
-    val students: StudentRepository by lazy { InMemoryStudentRepository() }
-    val tasks: TaskRepository by lazy { InMemoryTaskRepository() }
+    private val inMemoryTasks by lazy { InMemoryTaskRepository() }
+
+    val tasks: TaskRepository get() = inMemoryTasks
+    val students: StudentRepository by lazy { InMemoryStudentRepository(inMemoryTasks) }
 }

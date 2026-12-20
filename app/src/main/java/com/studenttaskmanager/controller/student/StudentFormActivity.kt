@@ -14,9 +14,9 @@ import com.studenttaskmanager.view.common.validateEmail
 import com.studenttaskmanager.view.common.validateRequired
 
 /**
- * Общая форма студента. Создание и редактирование — два наследника
- * ([CreateStudentActivity], [EditStudentActivity]): у них разные заголовок,
- * начальные данные и вызов репозитория, всё остальное общее.
+ * Wspólny formularz studenta. Dodawanie i edycja to dwie podklasy
+ * ([CreateStudentActivity], [EditStudentActivity]) — różnią się tytułem,
+ * danymi startowymi i wywołaniem repozytorium, reszta jest wspólna.
  */
 abstract class StudentFormActivity : BaseFormActivity() {
 
@@ -24,7 +24,7 @@ abstract class StudentFormActivity : BaseFormActivity() {
 
     override val stateView by lazy { StateView(binding.state, binding.content) }
     override val saveButton get() = binding.saveButton
-    override val savedMessageRes = R.string.student_saved
+    override val cancelButton get() = binding.cancelButton
 
     @get:StringRes
     protected abstract val titleRes: Int
@@ -32,15 +32,14 @@ abstract class StudentFormActivity : BaseFormActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityStudentFormBinding.inflate(layoutInflater)
-        setContentRoot(binding.root, binding.appBar.toolbar, getString(titleRes))
-        setupForm()
+        setContentView(binding.root)
+        setupForm(binding.root, binding.toolbar, getString(titleRes))
     }
 
     override fun validate(): Boolean = validateAll(
-        binding.firstNameLayout::validateRequired,
-        binding.lastNameLayout::validateRequired,
-        binding.emailLayout::validateEmail,
-        binding.groupLayout::validateRequired,
+        { binding.firstNameLayout.validateRequired(R.string.student_error_first_name) },
+        { binding.lastNameLayout.validateRequired(R.string.student_error_last_name) },
+        { binding.emailLayout.validateEmail(R.string.student_error_email) },
     )
 
     protected fun readForm(id: Long?) = Student(
@@ -48,13 +47,11 @@ abstract class StudentFormActivity : BaseFormActivity() {
         firstName = binding.firstNameLayout.text,
         lastName = binding.lastNameLayout.text,
         email = binding.emailLayout.text,
-        group = binding.groupLayout.text,
     )
 
     protected fun fillForm(student: Student) {
         binding.firstNameLayout.setText(student.firstName)
         binding.lastNameLayout.setText(student.lastName)
         binding.emailLayout.setText(student.email)
-        binding.groupLayout.setText(student.group)
     }
 }

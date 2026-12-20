@@ -1,12 +1,21 @@
 package com.studenttaskmanager.model.entity
 
 /**
- * Общий признак сущностей, которые хранятся и передаются по API.
- * Нужен обобщённым репозиториям и адаптерам: они работают с любым [Identifiable],
- * не зная, студент это или задание.
- *
- * `id == null` — сущность ещё не сохранена (форма создания).
+ * Wspólna cecha encji przechowywanych i przesyłanych przez API.
+ * `id == null` — encja jeszcze nie zapisana (formularz dodawania).
  */
 interface Identifiable {
     val id: Long?
+}
+
+/**
+ * Encja z miękkim usuwaniem (jak SoftDeletableEntity w backendzie):
+ * [deletedAt] != null oznacza, że rekord jest w archiwum.
+ */
+interface SoftDeletable : Identifiable {
+    /** Moment archiwizacji, ISO-8601 (Instant). */
+    val deletedAt: String?
+
+    val isArchived: Boolean
+        get() = deletedAt != null
 }

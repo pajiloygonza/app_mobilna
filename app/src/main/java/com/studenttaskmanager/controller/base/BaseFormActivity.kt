@@ -1,37 +1,40 @@
 package com.studenttaskmanager.controller.base
 
+import android.app.Activity
+import android.view.View
 import android.widget.Button
-import android.widget.Toast
-import androidx.annotation.StringRes
+import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.snackbar.Snackbar
 import com.studenttaskmanager.view.common.StateView
 import com.studenttaskmanager.view.common.toUserMessage
 
 /**
- * Контроллер формы (шаблонный метод):
- * 1. [loadInitialData] — подготовить форму (для редактирования — загрузить запись);
- * 2. [validate] — проверить поля;
- * 3. [save] — сохранить через репозиторий и закрыть экран.
- * Состояния загрузки, ошибки и повтора — здесь, а не в каждом наследнике.
+ * Kontroler formularza (metoda szablonowa):
+ * 1. [loadInitialData] — przygotować formularz (przy edycji pobrać rekord),
+ * 2. [validate] — sprawdzić pola,
+ * 3. [save] — zapisać przez repozytorium, zwrócić wynik i zamknąć ekran.
+ * Ładowanie, błąd, ponowienie i przyciski Anuluj/Zapisz — tutaj, nie w każdej podklasie.
  */
 abstract class BaseFormActivity : BaseActivity() {
 
     protected abstract val stateView: StateView
     protected abstract val saveButton: Button
+    protected abstract val cancelButton: Button
 
-    @get:StringRes
-    protected abstract val savedMessageRes: Int
-
-    /** По умолчанию загружать нечего (форма создания). */
+    /** Domyślnie nie ma czego ładować (formularz dodawania). */
     protected open suspend fun loadInitialData() = Unit
 
     protected abstract fun validate(): Boolean
 
-    protected abstract suspend fun save()
+    protected abstract suspend fun save(): OperationResult
 
-    /** Вызывать из onCreate наследника после setContentRoot. */
-    protected fun setupForm() {
+    /** Wywołać w onCreate podklasy po setContentView. */
+    protected fun setupForm(root: View, toolbar: MaterialToolbar, title: CharSequence) {
+        applySystemInsets(root, padBottom = true)
+        toolbar.title = title
+        setupBackNavigation(toolbar)
         stateView.setOnRetryListener { loadForm() }
+        cancelButton.setOnClickListener { finish() }
         saveButton.setOnClickListener { onSaveClicked() }
         loadForm()
     }
@@ -50,8 +53,8 @@ abstract class BaseFormActivity : BaseActivity() {
         if (!validate()) return
         saveButton.isEnabled = false
         launchSafely(onError = ::onSaveFailed) {
-            save()
-            Toast.makeText(this, savedMessageRes, Toast.LENGTH_SHORT).show()
+            val result = save()
+            setResult(Activity.RESULT_OK, result.toIntent())
             finish()
         }
     }

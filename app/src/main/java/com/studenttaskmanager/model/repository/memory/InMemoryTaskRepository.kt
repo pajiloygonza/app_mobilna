@@ -3,21 +3,35 @@ package com.studenttaskmanager.model.repository.memory
 import com.studenttaskmanager.model.entity.Task
 import com.studenttaskmanager.model.entity.TaskStatus
 import com.studenttaskmanager.model.repository.TaskRepository
+import java.time.Instant
 
 class InMemoryTaskRepository : InMemoryRepository<Task>(), TaskRepository {
 
     override fun seed() = listOf(
-        Task(title = "Lab 1: Kotlin basics", description = "Solve exercises 1–10 and push to the repository.",
-            dueDate = "2026-12-28", status = TaskStatus.IN_PROGRESS, studentId = 1),
-        Task(title = "UML class diagram", description = "Diagram for the Student Task Manager model layer.",
-            dueDate = "2027-01-08", status = TaskStatus.TODO, studentId = 1),
-        Task(title = "Report on MVC", description = "Two pages: how MVC maps onto Android activities.",
-            dueDate = "2026-12-22", status = TaskStatus.DONE, studentId = 2),
-        Task(title = "RecyclerView demo", description = "List with click handling and empty state.",
-            dueDate = null, status = TaskStatus.TODO, studentId = null),
+        task("Projekt bazy danych", "Zaprojektuj schemat relacyjny systemu biblioteki uczelnianej wraz z diagramem ERD.",
+            TaskStatus.IN_PROGRESS, 1, "2026-12-12T10:00:00Z"),
+        task("Testy jednostkowe", "Napisz testy jednostkowe dla warstwy repozytorium.",
+            TaskStatus.TODO, 1, "2026-12-18T09:30:00Z"),
+        task("Diagram klas UML", "Przygotuj diagram klas dla modułu zadań.",
+            TaskStatus.IN_PROGRESS, 1, "2026-12-09T14:00:00Z"),
+        task("Prezentacja z algorytmów", "Przygotuj prezentację o algorytmach sortowania i ich złożoności obliczeniowej.",
+            TaskStatus.TODO, 2, "2026-12-15T12:00:00Z"),
+        task("Aplikacja w Kotlinie", "Zaimplementuj ekran logowania z walidacją pól oraz obsługą błędów sieciowych.",
+            TaskStatus.DONE, 3, "2026-11-28T08:00:00Z"),
+        task("Raport z laboratorium", "Opisz wyniki pomiarów z ostatnich zajęć.",
+            TaskStatus.DONE, 4, "2026-12-01T16:00:00Z"),
+        task("Esej o MVC", "Dwie strony: jak wzorzec MVC przekłada się na aktywności w Androidzie.",
+            TaskStatus.TODO, 5, "2026-12-17T11:00:00Z"),
     )
 
+    private fun task(title: String, description: String, status: TaskStatus, studentId: Long, createdAt: String) =
+        Task(title = title, description = description, status = status, studentId = studentId, createdAt = createdAt)
+
     override fun withId(item: Task, id: Long) = item.copy(id = id)
+
+    override fun withDeletedAt(item: Task, deletedAt: String?) = item.copy(deletedAt = deletedAt)
+
+    override fun onCreate(item: Task) = item.copy(createdAt = Instant.now().toString())
 
     override suspend fun getByStudent(studentId: Long): List<Task> =
         getAll().filter { it.studentId == studentId }

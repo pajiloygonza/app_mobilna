@@ -1,7 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Siatka 4dp: marginesy ekranu 16dp, odstęp kart 8–12dp, sekcje 20dp -->
 <resources>
     <dimen name="screen_padding">16dp</dimen>
-    <dimen name="item_spacing">8dp</dimen>
-    <dimen name="fab_clearance">88dp</dimen>
-    <dimen name="state_icon">64dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_gap">8dp</dimen>
+    <dimen name="section_gap">20dp</dimen>
+    <dimen name="fab_clearance">96dp</dimen>
+    <dimen name="toolbar_height">64dp</dimen>
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="avatar_size">44dp</dimen>
+    <dimen name="avatar_small">24dp</dimen>
+    <dimen name="avatar_large">72dp</dimen>
+    <dimen name="state_circle">112dp</dimen>
+    <dimen name="corner_chip">8dp</dimen>
+    <dimen name="corner_input">12dp</dimen>
+    <dimen name="corner_button">14dp</dimen>
+    <dimen name="corner_card">16dp</dimen>
+    <dimen name="corner_dialog">28dp</dimen>
 </resources>

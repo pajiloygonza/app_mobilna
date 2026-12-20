@@ -1,22 +1,27 @@
 package com.studenttaskmanager.view.common
 
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
-import java.time.format.FormatStyle
+import java.util.Locale
 
-private val displayFormat = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+/** Interfejs jest po polsku, więc i daty: „12 gru 2026”, „20 grudnia”. */
+private val polish = Locale.forLanguageTag("pl-PL")
+private val shortDate = DateTimeFormatter.ofPattern("d MMM yyyy", polish)
+private val dayMonth = DateTimeFormatter.ofPattern("d MMMM", polish)
 
-/** Дата из модели (`yyyy-MM-dd`) в виде для пользователя; null — даты нет. */
-fun formatIsoDate(iso: String?): String? {
-    if (iso.isNullOrBlank()) return null
-    return parseIsoDate(iso)?.format(displayFormat) ?: iso
+/** Instant z API (ISO-8601) → „12 gru 2026”; null, gdy brak lub zły format. */
+fun formatInstantDate(iso: String?, zone: ZoneId = ZoneId.systemDefault()): String? {
+    val instant = parseInstant(iso) ?: return null
+    return shortDate.format(instant.atZone(zone)).removeSuffix(".").replace(". ", " ")
 }
 
-fun formatDate(date: LocalDate): String = date.format(displayFormat)
+fun formatDayMonth(date: LocalDate): String = dayMonth.format(date)
 
-fun parseIsoDate(iso: String?): LocalDate? = try {
-    iso?.let(LocalDate::parse)
+fun parseInstant(iso: String?): Instant? = try {
+    iso?.let(Instant::parse)
 } catch (_: DateTimeParseException) {
     null
 }
