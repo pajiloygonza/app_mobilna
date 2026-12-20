@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="item_spacing">8dp</dimen>
+    <dimen name="fab_clearance">88dp</dimen>
+    <dimen name="state_icon">64dp</dimen>
+</resources>

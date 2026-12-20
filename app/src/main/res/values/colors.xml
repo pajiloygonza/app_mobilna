@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#3F51B5</color>
+    <color name="brand_secondary">#00897B</color>
+    <color name="status_todo">#757575</color>
+    <color name="status_in_progress">#F57C00</color>
+    <color name="status_done">#2E7D32</color>
+</resources>

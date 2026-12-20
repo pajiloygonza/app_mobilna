@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Student Task Manager</string>
+
+    <!-- Main -->
+    <string name="main_subtitle">Students and their assignments in one place</string>
+    <string name="main_students">Students</string>
+    <string name="main_tasks">Tasks</string>
+    <string name="main_count_loading">Loading…</string>
+    <string name="main_count_error">Could not load</string>
+    <plurals name="main_students_count">
+        <item quantity="one">%d student</item>
+        <item quantity="other">%d students</item>
+    </plurals>
+    <plurals name="main_tasks_count">
+        <item quantity="one">%d task</item>
+        <item quantity="other">%d tasks</item>
+    </plurals>
+
+    <!-- States -->
+    <string name="state_retry">Try again</string>
+    <string name="state_error_generic">Something went wrong</string>
+    <string name="state_error_network">No connection to the server</string>
+    <string name="state_error_not_found">Record not found</string>
+    <string name="students_empty">No students yet.\nTap + to add the first one.</string>
+    <string name="tasks_empty">No tasks yet.\nTap + to create one.</string>
+
+    <!-- Students -->
+    <string name="students_title">Students</string>
+    <string name="student_add">Add student</string>
+    <string name="student_create_title">New student</string>
+    <string name="student_edit_title">Edit student</string>
+    <string name="student_first_name">First name</string>
+    <string name="student_last_name">Last name</string>
+    <string name="student_email">Email</string>
+    <string name="student_group">Group</string>
+    <string name="student_show_tasks">Tasks</string>
+    <string name="student_delete_confirm">Delete %1$s?</string>
+    <string name="student_saved">Student saved</string>
+    <string name="student_deleted">Student deleted</string>
+
+    <!-- Tasks -->
+    <string name="tasks_title">Tasks</string>
+    <string name="tasks_of_student">Tasks: %1$s</string>
+    <string name="task_add">Add task</string>
+    <string name="task_create_title">New task</string>
+    <string name="task_edit_title">Edit task</string>
+    <string name="task_details_title">Task</string>
+    <string name="task_title">Title</string>
+    <string name="task_description">Description</string>
+    <string name="task_due_date">Due date</string>
+    <string name="task_due_none">No due date</string>
+    <string name="task_due_clear">Clear due date</string>
+    <string name="task_due_format">Due %1$s</string>
+    <string name="task_status">Status</string>
+    <string name="task_student">Student</string>
+    <string name="task_student_none">Not assigned</string>
+    <string name="task_no_description">No description</string>
+    <string name="task_mark_done">Mark as done</string>
+    <string name="task_reopen">Reopen</string>
+    <string name="task_delete_confirm">Delete task “%1$s”?</string>
+    <string name="task_saved">Task saved</string>
+    <string name="task_deleted">Task deleted</string>
+    <string name="status_todo">To do</string>
+    <string name="status_in_progress">In progress</string>
+    <string name="status_done">Done</string>
+
+    <!-- Forms -->
+    <string name="action_add">Add</string>
+    <string name="action_save">Save</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="error_required">Required field</string>
+    <string name="error_email">Enter a valid email</string>
+</resources>
